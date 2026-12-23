@@ -1,10 +1,69 @@
-# BioShock Legacy PL 1.0.0 beta - Windows installer source
+# BioShock Legacy PL · Windows Installer
 
-For Nexus Mods manual review. Installer.cs and Window.cs are the complete C# sources for the installer. No external packages are required. The installer uses a local ZIP embedded as the .NET resource named patch. This repository excludes the game and translation assets. Reviewers with the original submission can extract the exact resource without executing the installer.
+**1.0.0-beta** · Windows · C# / .NET Framework · Steam build **27327739**
 
-## Rebuild on Windows
+[English](#english) · [Polski](#polski) · [Nexus Mods review](#nexus-mods-review)
 
-Use PowerShell and the 64-bit .NET Framework 4.x compiler. In a separate directory, extract BioShock_Legacy_PL.exe from the original Nexus submission. Copy only that EXE to the directory containing the two .cs files. Do not commit the EXE, extracted assets or build output. Run the following in that directory. The offsets apply exclusively to the SHA-256 verified file.
+## English
+
+Explore Rapture with Polish menus, dialogue subtitles and all 16 new lore collectibles in Polish. The game keeps its original English voices.
+
+This repository contains the **installer source code**. The translation files and the Windows executable are distributed separately. Building a working installer requires the original translation package embedded in the submitted EXE.
+
+### Using the mod
+
+1. Set the Steam language to **English**. Launch the game once to create your settings, then close it.
+2. Extract the mod package and open `BioShock_Legacy_PL.exe`. Check the game folder.
+3. Choose whether to enable subtitles and the optional **3440 × 1440** profile. Select **Zainstaluj** to install.
+4. To switch back, close the game and select **Przywróć oryginały** in the installer.
+
+The ultrawide profile preserves the UI aspect ratio and sets the field of view to 95°. Some menus and videos retain their 16:9 framing.
+
+## Polski
+
+Wróć do Rapture z polskim interfejsem i napisami dialogowymi. Wśród nowych materiałów znajdziesz **7 dzienników i 9 artykułów prasowych** po polsku. Głosy postaci pozostają angielskie.
+
+Repozytorium zawiera **kod źródłowy instalatora**. Do instalacji spolszczenia potrzebujesz osobnej paczki z plikiem EXE i zasobami tłumaczenia.
+
+### Instalacja i powrót do angielskiej wersji
+
+1. W Steam ustaw język gry na **angielski**. Przy pierwszym uruchomieniu gra utworzy profil ustawień. Zamknij grę przed instalacją.
+2. Rozpakuj paczkę moda, otwórz `BioShock_Legacy_PL.exe` i sprawdź folder gry.
+3. Wybierz napisy i opcjonalny profil **3440 × 1440** według własnych preferencji. Kliknij **Zainstaluj**.
+4. Aby wrócić do angielskiej wersji, zamknij grę i wybierz **Przywróć oryginały** w instalatorze.
+
+Profil ultrawide zachowuje proporcje interfejsu i ustawia pole widzenia na 95°. W części menu i filmów pozostają pasy po bokach.
+
+> **Beta** · Pełna kampania i najnowsze poprawki czcionek wymagają jeszcze sprawdzenia w grze. Jeśli zgłaszasz błąd, dołącz zrzut ekranu, wersję gry i nazwę poziomu.
+
+## Nexus Mods review
+
+| File | What to inspect |
+| --- | --- |
+| [Installer.cs](Installer.cs) | Build and hash checks, backups, file replacement, optional settings and restoration |
+| [Window.cs](Window.cs) | Steam folder detection, Windows Forms interface and command-line entry points |
+
+The installer targets **BioShock Legacy Edition 1.0.29852** on Steam. It checks the game build and file hashes before writing to disk. It does not launch the game or edit save files.
+
+- **Game files** — 25 subtitle files, one localization archive and two font files under `ContentBaked\pc`.
+- **Backup** — `Kopia_BioShock_Legacy_PL` in the game directory.
+- **Optional settings** — `%APPDATA%\BioshockHD\Bioshock\Bioshock.ini`.
+- **Command line** — `/install` or `/restore` followed by the game directory. Command-line installation enables both optional settings.
+- **Embedded resource** — a ZIP named `patch` containing the 28 files and the checksum manifest `originals.txt`. No separate installer helper is extracted.
+
+All ten installer checks passed on a test copy. The full campaign and final in-game font rendering still need verification.
+
+<details>
+<summary><strong>Rebuild on Windows and verify the submitted resource</strong></summary>
+
+Use PowerShell and the 64-bit .NET Framework 4.x compiler. No external packages are required.
+
+1. Copy `Installer.cs` and `Window.cs` into an empty working directory.
+2. Extract `BioShock_Legacy_PL.exe` from the original Nexus Mods submission into the same directory.
+3. Run the commands below from that directory. They verify the original file, extract its embedded resource without running the EXE, and compile a separate copy in `rebuild`.
+
+The offsets apply only to the exact SHA-256 verified beta executable. Keep the executable, assets and build output out of source control.
+
 
 ~~~powershell
 $ErrorActionPreference = 'Stop'
@@ -24,8 +83,15 @@ try {
 } finally { Pop-Location }
 ~~~
 
-The compiler can produce different timestamps and module identifiers. Compare the embedded resource and compiled code rather than relying solely on the rebuilt EXE hash.
+The compiler generates a timestamp and module ID that can differ between builds. Compare the embedded resource and compiled code when reviewing the result.
 
-## Scope
+</details>
 
-The installer reads Steam library paths and checks the game build and file hashes. It backs up and replaces localization, subtitle and font files under ContentBaked/pc. Optional profile settings affect Bioshock.ini in the current user's roaming profile. It supports restoration and the command-line switches /install and /restore with the game directory as argument. It does not launch the game. The embedded ZIP contains 28 game files and originals.txt, a checksum manifest. No compiled install helper is extracted.
+## Credits · Podziękowania
+
+- **Cenega** — original Polish localization
+- **dzaggiel** — [Polish adaptation for BioShock Remastered](https://steamcommunity.com/sharedfiles/filedetails/?id=1596791825)
+- **Majestic and VenomPlay** — Polish subtitles for the director’s commentary
+- **weqrt** — original GUI fixes credited in the Remastered package
+
+AI tools assisted with the Legacy adaptation, translation and installer development.
